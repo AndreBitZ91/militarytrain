@@ -87,8 +87,8 @@ export class MilitaryFitnessDB extends Dexie {
 
   constructor() {
     super('MilitaryFitnessDB');
-    this.version(1).stores({
-      clients: '++id, name, militaryRank',
+    this.version(2).stores({
+      clients: '++id, name, militaryRank, createdAt', // Added createdAt to the index
       evaluations: '++id, clientId, date',
       exercises: '++id, name, category',
       workoutTemplates: '++id, name, type',
@@ -102,6 +102,7 @@ export const db = new MilitaryFitnessDB();
 
 // Seed initial exercises if DB is empty
 export async function seedExercises() {
+  if (process.env.NODE_ENV === 'test') return;
   try {
     const count = await db.exercises.count();
     if (count === 0) {
@@ -115,8 +116,6 @@ export async function seedExercises() {
       ]);
     }
   } catch (e) {
-    if (process.env.NODE_ENV !== 'test') {
-      console.error("Failed to seed db:", e);
-    }
+    console.error("Failed to seed db:", e);
   }
 }

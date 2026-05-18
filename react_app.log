@@ -13030,3 +13030,17 @@ Error: ENOENT: no such file or directory, open '/app/node_modules/react-router-d
 
 webpack compiled with 1 error and 1 warning
 No issues found.
+Compiling...
+Failed to compile.
+
+Error: ENOENT: no such file or directory, open '/app/node_modules/react-router-dom/dist/index.mjs'
+WARNING in ./node_modules/lucide-react/dist/cjs/lucide-react.js
+Module Warning (from ./node_modules/source-map-loader/dist/cjs.js):
+Failed to parse source map from '/app/node_modules/lucide-react/dist/cjs/lucide-react.js.map' file: Error: ENOENT: no such file or directory, open '/app/node_modules/lucide-react/dist/cjs/lucide-react.js.map'
+
+ERROR in ./node_modules/react-router-dom/dist/index.mjs
+Module build failed (from ./node_modules/source-map-loader/dist/cjs.js):
+Error: ENOENT: no such file or directory, open '/app/node_modules/react-router-dom/dist/index.mjs'
+
+webpack compiled with 1 error and 1 warning
+No issues found.
